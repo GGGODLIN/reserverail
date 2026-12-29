@@ -2,10 +2,10 @@
 
 **Verifiable Multi-Agent Treasury Spend Rail Backed by Circom 2.x (`Groth16` / `bn128`) State-Transition Proofs on `zkVerify` Mainnet via Kurier.**
 
-- **Live Dual-Perspective Workbench**: [https://reserverail.gggodlin.com](https://reserverail.gggodlin.com)
+- **Dual-Perspective Workbench**: the hosted demo closed on 2026-12-29, after the contest ended. Run it locally with `npm ci && npm start`, then open `http://127.0.0.1:3000`.
 - **53-Second Launch Video**: [https://youtu.be/NO--HeY-e3A](https://youtu.be/NO--HeY-e3A)
 - **Technical Write-up**: [https://blog.gggodlin.com/hackathon/reserverail/](https://blog.gggodlin.com/hackathon/reserverail/)
-- **Signed Agent Protocol Endpoint (`GET` docs / `POST` HMAC)**: [https://reserverail.gggodlin.com/agent](https://reserverail.gggodlin.com/agent)
+- **Signed Agent Protocol Endpoint (`GET` docs / `POST` HMAC)**: `/agent` on the same local server
 - **Registered `zkVerify` Mainnet `vkHash`**: `0x38596f3f67e25da5e07975ab2f1cb68da47baed202a4c2c765afcb910c1f1fba`
 - **Baseline Finalized Mainnet Extrinsic**: [0xa14dbafc0c9b3694996ca2145c0fb1c04790ebe0c8949fc10eb73c787eea00ea](https://zkverify.subscan.io/extrinsic/0xa14dbafc0c9b3694996ca2145c0fb1c04790ebe0c8949fc10eb73c787eea00ea)
 
@@ -39,7 +39,7 @@ See [/openspec/glossary.md](/openspec/glossary.md), [/openspec/decisions/0001-th
 
 ## 60-Second Judge Walkthrough
 
-1. Open [https://reserverail.gggodlin.com](https://reserverail.gggodlin.com) — your browser automatically receives an isolated `?sandbox=sbx_<id>` at `Genesis Commitment` (`C_0`) so other visitors never pollute your session.
+1. Run `npm ci && npm start` and open `http://127.0.0.1:3000` — your browser automatically receives an isolated `?sandbox=sbx_<id>` at `Genesis Commitment` (`C_0`) so other visitors never pollute your session.
 2. Click **Run Act 1: Prompt injection**, **Run Act 2: 3-shot structuring**, and **Run Act 3: Two-agent reserve race** to compare the naive single-cap agent against `ReserveRail` on identical parsed `Payment Intent` inputs.
 3. Inspect **CFO private witness** (`100,000` balance / `60,000` payroll floor / `50,000` epoch cap — never on-chain) side-by-side with **External auditor public signals** (`0 of 3` confidential values present), then click **Verify Groth16 proof in this browser**, **Verify audit chain in this browser**, and **Tamper & Send to Kurier Mainnet**.
 
